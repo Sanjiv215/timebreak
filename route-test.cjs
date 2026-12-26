@@ -6,12 +6,12 @@ function run(level,seed,dt=1/60){
  function sim(input={},n=1){for(let i=0;i<n&&s.mode==='run';i++)C.step(s,dt,input);}
  for(const act of solution.path){
    if(s.mode!=='run')break;
-   if(act.kind==='phase'){C.action(s,'phase');sim();continue;}
+   if(act.kind==='phase'){if(s.world.objective==='boss'&&here==='C'&&s.bossHP>0&&s.bossCooldown>0)while(s.bossCooldown>0&&s.mode==='run')sim();C.action(s,'phase');sim();continue;}
    const target=s.world.nodes[act.to], edge=s.world.edgeInfo.find(x=>(x.from===here&&x.to===act.to)||(x.to===here&&x.from===act.to));
    const before=[s.x,s.y,s.z]; let attempts=0;
    while(s.mode==='run'&&Math.hypot(target[0]-s.x,target[2]-s.z)>.35&&attempts++<1800){
      const dx=target[0]-s.x,dz=target[2]-s.z,r=Math.hypot(dx,dz);
-     const nearby=s.world.enemies.find((e,i)=>!s.disabled.has(i)&&Math.hypot(e.x-s.x,e.z-s.z)<2.8);
+     const nearby=s.mobs.find((e,i)=>!s.disabled.has(i)&&Math.hypot(e.x-s.x,e.z-s.z)<2.8);
      if(nearby){
        const ph=s.phase;
        if(s.phase===nearby.phase) C.action(s,'phase');
