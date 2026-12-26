@@ -1,3 +1,16 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Blender source only; generated local binaries and previews stay private.
+tools/blender/*.blend*
+tools/blender/*.glb
+tools/blender/*.mesh.json
+tools/blender/*.png
+tools/blender/*.zip
+tools/blender/*.log
+tools/blender/build-results.json
+tools/blender/verification.json
+tools/blender/SHA256SUMS
+__pycache__/
+qa-output/
