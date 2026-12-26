@@ -14,3 +14,5 @@ tools/blender/verification.json
 tools/blender/SHA256SUMS
 __pycache__/
 qa-output/
+
+qa-output-final/
