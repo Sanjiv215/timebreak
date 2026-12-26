@@ -12,7 +12,7 @@ for c in commits:
     for row in rows:
         if not row:continue
         meta,name=row.split(b'\t',1);n=name.decode();obj=meta.split()[2].decode();paths.add(n)
-        assert pathlib.PurePosixPath(n).suffix in allowed or n=='.gitignore',n
+        assert pathlib.PurePosixPath(n).suffix in allowed or n in {'.gitignore','SHA256SUMS'},n
         assert not re.search(r'(?:^|/)(?:\.env(?:\.|$)|node_modules/|qa-output|private|backup|\.git/)',n,re.I),n
         if obj in seen:continue
         seen.add(obj)
