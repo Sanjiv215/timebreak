@@ -16,7 +16,7 @@ try{
   // All movement, phase switches, jumps and objective checks execute the actual
   // fixed-step engine via its public functions; no coordinates or wins injected.
   await page.addInitScript(()=>{
-   window.__qaAuto=false;window.__qaPad=null;window.__qaRoutes=[];
+   window.__qaAuto=false;window.__qaStopAt=0;window.__qaPad=null;window.__qaRoutes=[];
    Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>window.__qaPad?[window.__qaPad]:[]});
    let wrapped;
    Object.defineProperty(window,'TimebreakCore',{configurable:true,get:()=>wrapped,set(raw){
@@ -39,15 +39,32 @@ try{
      if((barrier||edge?.kind==='dash'&&Math.hypot((p.start[0]+target[0])/2-s.x,(p.start[2]+target[2])/2-s.z)<2)&&s.grounded&&s.cooldown<=0)raw.action(s,'act');
      raw.step(s,dt,{jx:dx/r,jy:dz/r});p.steps++;
     }
-    wrapped={...raw,create(...args){let s=raw.create(...args);window.__qaState=s;return s;},step(s,dt,input){if(!window.__qaAuto)return raw.step(s,dt,input);for(let i=0;i<18&&s.mode==='run';i++)drive(s,dt);if(s.mode!=='run')window.__qaRoutes.push({level:s.level+1,mode:s.mode,elapsed:s.elapsed,anchors:s.anchors,bossHP:s.bossHP});return s;}};
+    wrapped={...raw,create(...args){let s=raw.create(...args);window.__qaState=s;return s;},step(s,dt,input){if(!window.__qaAuto)return raw.step(s,dt,input);for(let i=0;i<18&&s.mode==='run';i++){drive(s,dt);if(window.__qaStopAt&&s.anchors>=window.__qaStopAt){window.__qaAuto=false;window.__qaStopAt=0;break;}}if(s.mode!=='run')window.__qaRoutes.push({level:s.level+1,mode:s.mode,elapsed:s.elapsed,anchors:s.anchors,bossHP:s.bossHP});return s;}};
    }});
   });
   await page.goto(url);
+  await page.locator('#primary').click();await page.getByText('FIELD MANUAL').waitFor();await page.locator('#primary').click();
+  await page.waitForFunction(()=>document.getElementById('overlay').hidden);
+  let guide=await page.locator('#relayGuide').textContent();assert(guide.includes('ORIGIN ● AHEAD LEFT')&&guide.includes('ECHO ◇ AHEAD RIGHT'),guide);
+  let box=await page.locator('#relayGuide').boundingBox();assert(box&&box.x>=0&&box.x+box.width<=width+1&&box.y+box.height<=height+1);
+  if([1280,390].includes(width))await page.screenshot({path:path.join(out,'stage01-origin-'+width+'x'+height+'.png')});
+  if(touch)await page.locator('#phaseBtn').tap();else await page.keyboard.press('q');await page.locator('#timeline').getByText('ECHO').waitFor();
+  guide=await page.locator('#relayGuide').textContent();assert(guide.includes('ORIGIN ◇ AHEAD LEFT')&&guide.includes('ECHO ● AHEAD RIGHT'),guide);
+  assert.equal(await page.locator('#relics').textContent(),'0/2');
+  if([1280,390].includes(width))await page.screenshot({path:path.join(out,'stage01-echo-'+width+'x'+height+'.png')});
+  console.log('PASS both visible phase-labelled Stage1 waypoints',width,height,guide);
   if(width===1280){
-   await page.locator('#primary').click();await page.getByText('FIELD MANUAL').waitFor();await page.locator('#primary').click();
-   await page.waitForFunction(()=>document.getElementById('overlay').hidden);
-   await page.keyboard.press('q');await page.locator('#timeline').getByText('ECHO').waitFor();await page.keyboard.press('Space');await page.locator('#pause').click();await page.locator('#primary').click();
-   await page.evaluate(()=>{localStorage.setItem('timebreak-unlocked','3');localStorage.setItem('timebreak-seen','1')});await page.reload();
+   await page.keyboard.press('q');await page.locator('#timeline').getByText('ORIGIN').waitFor();
+   await page.evaluate(()=>{window.__qaStopAt=1;window.__qaAuto=true});
+   await page.waitForFunction(()=>document.getElementById('relics').textContent==='1/2'&&!window.__qaAuto);
+   guide=await page.locator('#relayGuide').textContent();assert(!guide.includes('|')&&guide.includes('ECHO')!==guide.includes('ORIGIN'),guide);
+   await page.screenshot({path:path.join(out,'stage01-one-remaining.png')});
+   await page.evaluate(()=>window.__qaAuto=true);
+   await page.waitForFunction(()=>['won','lost'].includes(document.getElementById('overlay').dataset.type)&&!document.getElementById('overlay').hidden);
+   const first=await page.evaluate(()=>({mode:window.__qaState.mode,level:window.__qaState.level+1,anchors:window.__qaState.anchors,elapsed:window.__qaState.elapsed,message:window.__qaState.message}));
+   assert.equal(first.mode,'won',JSON.stringify(first));assert.equal(first.anchors,2);assert.equal(await page.locator('#relics').textContent(),'2/2');assert((await page.locator('#relayGuide').textContent()).includes('RELAYS COMPLETE'));
+   console.log('PASS Stage1 actual two-relay clear',JSON.stringify(first));results.push({actualStage1Clear:first});
+   await page.evaluate(()=>{window.__qaAuto=false;localStorage.setItem('timebreak-unlocked','3');localStorage.setItem('timebreak-seen','1')});await page.reload();
    await page.locator('#stageSelect [data-level="3"]').click();
    // Drive the real browser engine from the original fourth-stage boss into
    // all four new expeditions and verify the actual advance button each time.

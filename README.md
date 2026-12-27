@@ -13,7 +13,7 @@ Unzip the project and open `index.html` in a WebGL-enabled browser. Keep all eig
 
 ## Four opening stages
 
-1. **Fracture Yard:** alternate bridges and two distinct timeline relays.
+1. **Fracture Yard:** from the shared starting route, the amber Origin relay is on the left and the blue Echo relay on the right. Both elevated waypoint rings remain visible; only the solid relay in your current timeline can be collected. Switch on a stable square, follow the matching bridge and vault the barrier. The guide shows which relay remains.
 2. **Mirror Conduit:** flooded power station, three ordered relays, branching routes.
 3. **Gravity Spire:** vertically stacked routes and high-altitude latch.
 4. **Sentinel Core:** reactor, two shield relays, three timed guardian pulses and a shockwave to evade.
