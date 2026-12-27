@@ -29,4 +29,8 @@ function run(level,seed,dt=1/60){
  }
  return {level,seed,mode:s.mode,elapsed:s.elapsed.toFixed(2),anchors:s.anchors,boss:s.bossHP,message:s.message,last,p:[s.x,s.y,s.z].map(x=>+x.toFixed(2)),budget:s.world.budget};
 }
+module.exports={run};
+if(require.main===module){
 let count=0,max=0;for (let hz of [30,60,120])for(let i=0;i<4;i++)for(let seed=1;seed<=64;seed++){const r=run(i,seed,1/hz);assert.equal(r.mode,'won',JSON.stringify(r));max=Math.max(max,+r.elapsed);count++;}console.log('PASS: '+count+' physical input-driven routes at 30/60/120 Hz, max '+max+'s; all four real movement stages reach objective and exit without teleport.');for(let i=0;i<4;i++)console.log(run(i,451+i*1009))
+
+}
