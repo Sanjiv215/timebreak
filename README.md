@@ -55,3 +55,7 @@ node ui-native-fixture.test.cjs
 ```
 
 Optional local QA: `browser-qa.mjs`, `file-qa.mjs` and `endless-browser-qa.mjs` accept `PLAYWRIGHT_MODULE` (installed Playwright module) and `CHROMIUM_EXECUTABLE` (local Chromium). No browser dependencies are required to play. `ui-native-fixture.test.cjs qa-output` exports actual geometry and shaders for `native-render-test.py` with a local EGL/GLES implementation, Python and Pillow. QA output is intentionally untracked. See QA.md for measured evidence and limitations.
+
+## Rift Heist (V1.3)
+
+The alternate bank-or-raid mode is available at [`heist/index.html`](heist/index.html), with its original difficulty unchanged. See [mode instructions and verification](heist/README.md). The original Timebreak entry point remains unchanged.
