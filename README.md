@@ -1,6 +1,6 @@
 # Timebreak — Two worlds, one way out
 
-An original browser 3D phase-switch escape game. Alternate between Origin and Echo to reveal different routes and pulse fictional guardians; climb, jump, dash and explore four distinct levels. The final boss needs two shield relays, timed vulnerability hits, and avoidance of its telegraphed shockwave. Each replay seed alters guard placement and optional routes. Level unlocks and best scores are saved only on the device.
+An original browser 3D phase-switch escape game. Alternate between Origin and Echo to reveal different routes and pulse fictional guardians; climb, jump, dash and explore four opening levels followed by an endless chain of generated expeditions. Boss encounters need two shield relays, timed vulnerability hits, and avoidance of a telegraphed shockwave. Each expedition seed changes route geometry, phase availability, relay placement and guarded approaches. Level unlocks and best scores are saved only on the device.
 
 ## Play
 
@@ -9,14 +9,24 @@ Unzip the project and open `index.html` in a WebGL-enabled browser. Keep all eig
 - Keyboard: WASD or arrow keys, Q to shift, Space to vault/dash, Escape to pause.
 - Touch: left joystick, right Shift and Jump buttons. Portrait and landscape layout.
 - Standard Gamepad API: left stick or D-pad movement, X to shift, A to vault/dash, Start to pause. Menu D-pad and A navigate/activate; actual physical controllers require device testing.
-- First launch has a short tutorial and the first stage. How to Play is replayable; level selector unlocks as stages clear.
+- First launch has a short tutorial and the first stage. How to Play is replayable; level selector unlocks as stages clear. Once Stage 5 is reached, the menu resumes your highest unlocked stage; the opening four and four recent expeditions remain selectable.
 
-## Four stages
+## Four opening stages
 
 1. **Fracture Yard:** alternate bridges and two distinct timeline relays.
 2. **Mirror Conduit:** flooded power station, three ordered relays, branching routes.
 3. **Gravity Spire:** vertically stacked routes and high-altitude latch.
 4. **Sentinel Core:** reactor, two shield relays, three timed guardian pulses and a shockwave to evade.
+
+## Endless expedition progression
+
+5. **Echo Junction:** branch between two different timelines, recover relays, and take a route with bounded guardian patrols.
+6. **Sundown Reservoir:** alternate flooded branches and activate three ordered relays, including possible return routes.
+7. **Skyline Relay:** climb a multi-branch sky route to the Echo latch, then exit.
+8. **Rift Guardian:** disable shield nodes, then face the rotating-weakness guardian.
+9. **And onward:** these four expedition objectives rotate over freshly seeded layouts, rather than ending the campaign. More branches, bounded patrol pressure and a slightly tighter clock gradually raise the challenge. No runaway enemy/HP scaling or new controls. The first four stages are unchanged; expeditions remain finite-sized for responsive rendering.
+
+The generator includes two routes at each major branch and a graph reachability check. Replay seeds vary layouts and guards; separate engine tests sample hundreds of seeds and actual physical traversals. The difficulty and geometry budgets are bounded, so high stage numbers continue without growing the scene or saved data indefinitely. The original four best-score entries and one endless-mode best score are stored locally; older saved progress is preserved.
 
 ## Original Blender assets
 
@@ -39,8 +49,9 @@ node phase-model.test.js
 node timebreak-world.test.js
 node timebreak-core.test.js
 node route-test.cjs
+node endless-stage.test.cjs
 node blender-meshes.test.cjs
 node ui-native-fixture.test.cjs
 ```
 
-Optional local QA: `browser-qa.mjs` and `file-qa.mjs` accept `PLAYWRIGHT_MODULE` (installed Playwright module) and `CHROMIUM_EXECUTABLE` (local Chromium). No browser dependencies are required to play. `ui-native-fixture.test.cjs qa-output` exports actual geometry and shaders for `native-render-test.py` with a local EGL/GLES implementation, Python and Pillow. QA output is intentionally untracked. See QA.md for measured evidence and limitations.
+Optional local QA: `browser-qa.mjs`, `file-qa.mjs` and `endless-browser-qa.mjs` accept `PLAYWRIGHT_MODULE` (installed Playwright module) and `CHROMIUM_EXECUTABLE` (local Chromium). No browser dependencies are required to play. `ui-native-fixture.test.cjs qa-output` exports actual geometry and shaders for `native-render-test.py` with a local EGL/GLES implementation, Python and Pillow. QA output is intentionally untracked. See QA.md for measured evidence and limitations.
