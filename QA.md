@@ -58,3 +58,7 @@ Final exact browser: both markers visibly indicated in both phases at 1280×720,
 ## V1.4.2 difficulty regression
 - Selected pressure rate 0.85 in both modes; 17.65% extra real countdown time, 15% slower campaign guardian/boss charge, longer Heist attack intervals. All stage geometry, player controls, scoring, interaction rules and visuals/audio preserved.
 - Deterministic comparison to V1.4.1: 144 campaign worlds and 3 Rift Heist layouts identical excluding countdown; player movement/score identical; exact guardian speed and Heist wait ratios pass. Core, collision, phase and world tests; 768 campaign and 798 endless paths pass. Stage 2 seed 1460 complete in 17.87s within the new 61.94s budget.
+
+## V1.4.3 reliability candidate
+- Synthetic gamepad restriction and graphics pause/rebuild lifecycle tests passed. Existing 36 UI fixtures, 768 physical campaign route tests, audio/collision and Heist core tests passed.
+- Actual isolated Chromium iframe (no outside network), restrictive gamepad permission header, 640×360 desktop and 390×844 / 844×390 mobile: both modes no viewport overflow; real keyboard movement/phase controls, context loss and recovery, frozen timer during graphics loss and explicit resume, zero page errors. No portal-specific SDK, ads or acceptance tested. Physical mobile and Safari/Firefox device QA remain pending.

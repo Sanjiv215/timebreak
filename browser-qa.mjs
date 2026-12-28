@@ -5,7 +5,7 @@ import http from 'node:http';
 import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url)),qa=path.join(root,'qa-output-final','browser');fs.mkdirSync(qa,{recursive:true});
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'@playwright/test');
-const allowed=new Set(['index.html','game.js','phase-model.js','timebreak-world.js','timebreak-core.js','render-lab.js','webgl-pipeline.js','blender-meshes.js','timebreak-audio.js','campaign-visual.js']);
+const allowed=new Set(['index.html','game.js','phase-model.js','timebreak-world.js','timebreak-core.js','render-lab.js','webgl-pipeline.js','blender-meshes.js','timebreak-audio.js','reliability.js','campaign-visual.js']);
 const server=http.createServer((req,res)=>{let n=req.url==='/'?'index.html':req.url.slice(1);if(!allowed.has(n)){res.writeHead(404);res.end();return}res.writeHead(200,{'Content-Type':n.endsWith('.html')?'text/html':'application/javascript','Cache-Control':'no-store'});res.end(fs.readFileSync(path.join(root,n)))});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
 let browser;try{

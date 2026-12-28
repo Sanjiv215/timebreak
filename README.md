@@ -65,3 +65,6 @@ Both campaign and Rift Heist have original procedural one-shot effects for actio
 
 ### V1.4.2 — gentler time and hazard pressure
 The new difficulty setting applies a 0.85 pressure rate (15% reduction in selected inputs, not a measured 15% change in overall player difficulty). Both modes have 1/0.85 times the previous countdown budget, or about 17.65% more real time. Campaign guardian movement and boss charge accumulate at 85% of their prior rate. Rift Heist gives 1/0.85 times the previous wait between hazard attacks; warning duration and damage are unchanged. The player movement/controls, geometry, objectives, scores, collision, phase logic, save keys, original visuals and sound are unchanged.
+
+### V1.4.3 — browser availability and narrow viewports
+Optional gamepad permissions gracefully fall back to keyboard/touch if the browser denies them. A lost WebGL context pauses gameplay and the countdown, presents a recovery message, and rebuilds graphics when the browser restores the context; players explicitly resume afterwards. If restoration fails, reload from saved completed progress. Compressed 640×360 and mobile landscape layout remains within the iframe; no change to game difficulty, content, audio, scoring or movement. This is an offline local candidate, not a portal SDK integration or platform acceptance.
