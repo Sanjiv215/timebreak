@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const files=['render-lab.js','phase-model.js','timebreak-world.js','timebreak-core.js','blender-meshes.js','timebreak-audio.js','game.js'];
+const files=['render-lab.js','phase-model.js','timebreak-world.js','timebreak-core.js','blender-meshes.js','timebreak-audio.js','campaign-visual.js','game.js'];
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8'),ids=[...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
 function createScene(w,h,level,phase,first=false){
  let raf,world,renderArgs,errors=[],clock=0,clicks={}; const elements={};

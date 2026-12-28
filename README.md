@@ -1,10 +1,10 @@
-# Timebreak — Two worlds, one way out
+# Time Heist — Two worlds, one way out
 
 An original browser 3D phase-switch escape game. Alternate between Origin and Echo to reveal different routes and pulse fictional guardians; climb, jump, dash and explore four opening levels followed by an endless chain of generated expeditions. Boss encounters need two shield relays, timed vulnerability hits, and avoidance of a telegraphed shockwave. Each expedition seed changes route geometry, phase availability, relay placement and guarded approaches. Level unlocks and best scores are saved only on the device.
 
 ## Play
 
-Unzip the project and open `index.html` in a WebGL-enabled browser. Keep all eight runtime files together. No account, installation, backend, online service, external asset or music is required. If a browser blocks local file scripts, serve this folder locally with `python3 -m http.server 8766 --bind 127.0.0.1`, then open `http://127.0.0.1:8766/`.
+Unzip the project and open `index.html` in a WebGL-enabled browser. Keep all runtime files together. No account, installation, backend, online service, external asset or music is required. If a browser blocks local file scripts, serve this folder locally with `python3 -m http.server 8766 --bind 127.0.0.1`, then open `http://127.0.0.1:8766/`.
 
 - Keyboard: WASD or arrow keys, Q to shift, Space to vault/dash, Escape to pause.
 - Touch: left joystick, right Shift and Jump buttons. Portrait and landscape layout.
@@ -56,9 +56,9 @@ node ui-native-fixture.test.cjs
 
 Optional local QA: `browser-qa.mjs`, `file-qa.mjs` and `endless-browser-qa.mjs` accept `PLAYWRIGHT_MODULE` (installed Playwright module) and `CHROMIUM_EXECUTABLE` (local Chromium). No browser dependencies are required to play. `ui-native-fixture.test.cjs qa-output` exports actual geometry and shaders for `native-render-test.py` with a local EGL/GLES implementation, Python and Pillow. QA output is intentionally untracked. See QA.md for measured evidence and limitations.
 
-## Rift Heist (V1.4.0 local audio candidate)
+## Rift Heist (V1.4.1 local candidate)
 
-The alternate bank-or-raid mode is available at [`heist/index.html`](heist/index.html), with its original difficulty unchanged. See [mode instructions and verification](heist/README.md). The original Timebreak entry point remains unchanged.
+The alternate bank-or-raid mode is available at [`heist/index.html`](heist/index.html), with its original difficulty unchanged. See [mode instructions and verification](heist/README.md). The original Time Heist entry point remains unchanged.
 
-### V1.4.0 local audio candidate
+### V1.4.1 local candidate
 Both campaign and Rift Heist have original procedural one-shot effects for actions and game events. Sound begins only after a player gesture; the SOUND ON/OFF button remembers the local preference when storage is available. No soundtrack, imported audio, network requests, or gameplay rule changes. Open index.html (campaign) or heist/index.html (Rift Heist).
