@@ -8,10 +8,10 @@ s=G.create();walk(s,0,-1,.43);walk(s,0,1,.58);walk(s,-1,0,1.25);walk(s,0,-1,.98)
 // Different cargo earns a multiplier, with no silent scoring over time.
 s=G.create();s.carry=[0,1];s.collected=new Set(s.carry);s.started=true;assert.equal(G.carryValue(s),390);assert.equal(G.pressure(s),3);
 for(let i=0;i<3;i++){for(let seed=0;seed<3;seed++){s=G.create(i,seed);assert.equal(G.blocked(s,s.x,s.z),false);assert(s.layout.gates.every(g=>!G.blocked(s,g.x,g.z,0)&&!G.blocked(s,g.x,g.z,1)));for(const c of s.layout.cores)assert(!G.blocked(s,c.x,c.z,c.phase??0));}}
-s=G.create();walk(s,0,-1,.42);walk(s,0,0,2.6);assert(s.hazard);assert(s.hazard.age<s.hazard.warn);const warning={...s.hazard};assert.equal(s.hits,0);walk(s,0,0,1.1);assert.equal(s.hits,1);assert.equal(s.mode,'run');assert.equal(s.carry.length,0);assert(s.invuln>0);
-s=G.create();walk(s,0,-1,.42);walk(s,0,0,2.6);assert(G.shift(s));walk(s,0,0,1.1);assert.equal(s.hits,0);assert.equal(s.carry.length,1);
+s=G.create();walk(s,0,-1,.42);walk(s,0,0,2.5/G.PRESSURE_RATE+.1);assert(s.hazard);assert(s.hazard.age<s.hazard.warn);const warning={...s.hazard};assert.equal(s.hits,0);walk(s,0,0,1.1);assert.equal(s.hits,1);assert.equal(s.mode,'run');assert.equal(s.carry.length,0);assert(s.invuln>0);
+s=G.create();walk(s,0,-1,.42);walk(s,0,0,2.5/G.PRESSURE_RATE+.1);assert(G.shift(s));walk(s,0,0,1.1);assert.equal(s.hits,0);assert.equal(s.carry.length,1);
 // Intentional last-moment phase dodge earns a bonus only whilst carrying.
-s=G.create();walk(s,0,-1,.42);walk(s,0,0,3.2);assert(s.hazard);assert(s.hazard.threatened);assert(G.shift(s));walk(s,0,0,1.1);assert.equal(s.streak,1);assert.equal(G.carryValue(s),140);assert.equal(s.hits,0);
+s=G.create();walk(s,0,-1,.42);walk(s,0,0,2.5/G.PRESSURE_RATE+.7);assert(s.hazard);assert(s.hazard.threatened);assert(G.shift(s));walk(s,0,0,1.1);assert.equal(s.streak,1);assert.equal(G.carryValue(s),140);assert.equal(s.hits,0);
 s=G.create();assert(G.dash(s,1,0));assert.equal(s.dashX,1);assert.equal(s.dashZ,0);walk(s,0,0,.15);assert(s.x>1.5);
 console.log('PASS core extraction, risk multiplier, phase/dash cooldown, 3 layouts x 3 seed safety, telegraph and recovery.');
 // Discrete reachability verification over half-step grid; phase transition only on stable floor.

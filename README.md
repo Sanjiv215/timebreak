@@ -56,9 +56,12 @@ node ui-native-fixture.test.cjs
 
 Optional local QA: `browser-qa.mjs`, `file-qa.mjs` and `endless-browser-qa.mjs` accept `PLAYWRIGHT_MODULE` (installed Playwright module) and `CHROMIUM_EXECUTABLE` (local Chromium). No browser dependencies are required to play. `ui-native-fixture.test.cjs qa-output` exports actual geometry and shaders for `native-render-test.py` with a local EGL/GLES implementation, Python and Pillow. QA output is intentionally untracked. See QA.md for measured evidence and limitations.
 
-## Rift Heist (V1.4.1 local candidate)
+## Rift Heist (V1.4.2 local candidate)
 
 The alternate bank-or-raid mode is available at [`heist/index.html`](heist/index.html), with its original difficulty unchanged. See [mode instructions and verification](heist/README.md). The original Time Heist entry point remains unchanged.
 
-### V1.4.1 local candidate
+### V1.4.2 local candidate
 Both campaign and Rift Heist have original procedural one-shot effects for actions and game events. Sound begins only after a player gesture; the SOUND ON/OFF button remembers the local preference when storage is available. No soundtrack, imported audio, network requests, or gameplay rule changes. Open index.html (campaign) or heist/index.html (Rift Heist).
+
+### V1.4.2 — gentler time and hazard pressure
+The new difficulty setting applies a 0.85 pressure rate (15% reduction in selected inputs, not a measured 15% change in overall player difficulty). Both modes have 1/0.85 times the previous countdown budget, or about 17.65% more real time. Campaign guardian movement and boss charge accumulate at 85% of their prior rate. Rift Heist gives 1/0.85 times the previous wait between hazard attacks; warning duration and damage are unchanged. The player movement/controls, geometry, objectives, scores, collision, phase logic, save keys, original visuals and sound are unchanged.

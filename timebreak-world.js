@@ -1,4 +1,6 @@
 (function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./phase-model.js'):root.TimebreakModel);if(typeof module==='object'&&module.exports)module.exports=api;else root.TimebreakWorld=api;})(typeof globalThis==='object'?globalThis:this,function(Model){'use strict';
+// V1.4.2: 15% lower time/hostile pressure rate; route geometry is unchanged.
+const PRESSURE_RATE=.85;
 const themes=[{set:'yard'},{set:'water'},{set:'spire'},{set:'core'}];
 function pos(v){return[v[0]*1.05,v[1]*1.28,-v[2]*2.15]}
 function make(index,seed=1){if(!Model.validLevel(index))throw RangeError('Unknown stage');const model=Model.make(index,seed),raw=model,nodes={};for(const[id,v]of Object.entries(raw.nodes))nodes[id]=pos(v);
@@ -12,6 +14,6 @@ if(v.guardian)obstacles.push({kind:'drone',x:a[0]*.35+b[0]*.65,y:(a[1]+b[1])*.5+
 edgeInfo.push({from:e[0],to:e[1],kind:e[3],phaseMask:e[2],delay:v.delay||0,guardian:!!v.guardian});}
 const anchors=raw.anchors.map((a,i)=>({...a,pos:nodes[a.node],index:i}));
 let enemies=obstacles.filter(o=>o.kind==='drone');if(index<3){let edge=model.edges[Math.min(model.edges.length-1,2+index*2)],a=nodes[edge[0]],b=nodes[edge[1]];enemies.push({kind:'drone',x:(a[0]+b[0])*.5,y:(a[1]+b[1])*.5+1.05,z:(a[2]+b[2])*.5,phase:((seed+index)>>>0)%2});}
-return{index,id:raw.id,name:raw.name,objective:raw.objective,goal:raw.goal,budget:raw.budget*1.35,theme:themes[model.style],style:model.style,difficulty:model.difficulty,mechanics:model.mechanics,seed:seed|0,nodes,pads,bridges,obstacles,enemies,anchors,gate:nodes.X,boss:nodes.C||nodes.X,edgeInfo};}
-return{make,themes,pos};
+return{index,id:raw.id,name:raw.name,objective:raw.objective,goal:raw.goal,budget:raw.budget*1.35/PRESSURE_RATE,theme:themes[model.style],style:model.style,difficulty:model.difficulty,mechanics:model.mechanics,seed:seed|0,nodes,pads,bridges,obstacles,enemies,anchors,gate:nodes.X,boss:nodes.C||nodes.X,edgeInfo};}
+return{make,themes,pos,PRESSURE_RATE};
 });
