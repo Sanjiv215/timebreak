@@ -1,9 +1,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const files=['render-lab.js','phase-model.js','timebreak-world.js','timebreak-core.js','blender-meshes.js','game.js'];
+const files=['render-lab.js','phase-model.js','timebreak-world.js','timebreak-core.js','blender-meshes.js','timebreak-audio.js','game.js'];
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8'),ids=[...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
 function createScene(w,h,level,phase,first=false){
  let raf,world,renderArgs,errors=[],clock=0,clicks={}; const elements={};
- function element(id){let handlers={};return{id,hidden:false,disabled:false,children:[],style:{},dataset:{},textContent:'',className:'',clientWidth:w,clientHeight:h,focus(){},append(b){this.children.push(b)},replaceChildren(){this.children=[]},addEventListener(e,fn){handlers[e]=fn},on(e,event={}){assert(handlers[e],id+':'+e);handlers[e](event)},getBoundingClientRect(){return{left:0,top:0,width:88,height:88}},setPointerCapture(){}};}
+ function element(id){let handlers={};return{id,hidden:false,disabled:false,children:[],style:{},dataset:{},textContent:'',className:'',clientWidth:w,clientHeight:h,focus(){},append(b){this.children.push(b)},replaceChildren(){this.children=[]},addEventListener(e,fn){handlers[e]=fn},on(e,event={}){assert(handlers[e],id+':'+e);handlers[e](event)},getBoundingClientRect(){return{left:0,top:0,width:88,height:88}},setPointerCapture(){},setAttribute(k,v){this[k]=v}};}
  for(const id of ids)elements[id]=element(id);
  const doc={getElementById:id=>elements[id]||null,addEventListener(e,f){clicks[e]=f},createElement:()=>element('dynamic'),hidden:false};
  const storage=new Map([['timebreak-unlocked',String(first?0:Math.max(4,level))],['timebreak-seen',first?'0':'1']]);
