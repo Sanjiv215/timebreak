@@ -31,6 +31,13 @@ function createScene(w,h,level,phase,first=false){
  elements.primary.on('click');assert.equal(elements.overlay.dataset.type,'pause');
  assert.equal(elements.stage.textContent,beforeHelp);
  key('Escape','Escape');assert(elements.overlay.hidden);
+ const stick=elements.stick,knob=elements.knob;
+ stick.on('pointerdown',{pointerId:1,clientX:70,clientY:44});const firstPointer=knob.style.transform;
+ assert.notEqual(firstPointer,'');
+ stick.on('pointerdown',{pointerId:2,clientX:10,clientY:44});
+ stick.on('pointermove',{pointerId:2,clientX:15,clientY:15});
+ stick.on('pointercancel',{pointerId:2});assert.equal(knob.style.transform,firstPointer);
+ stick.on('pointerup',{pointerId:1});assert.equal(knob.style.transform,'');
  elements.actBtn.on('click');frame();
  clicks.blur();assert.equal(elements.overlay.dataset.type,'pause');
  console.log('PASS UI and captured geometry:',level+1,phase?'ECHO':'ORIGIN',w+'x'+h,'static tris',world.staticGeo.length/39,'dynamic tris',actual.renderArgs.dynamic.length/39);
