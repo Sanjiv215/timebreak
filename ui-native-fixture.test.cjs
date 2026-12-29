@@ -25,7 +25,12 @@ function createScene(w,h,level,phase,first=false){
  for(const a of [world.staticGeo,world.instance,world.offsets,renderArgs.dynamic,renderArgs.particles])assert(a.every(Number.isFinite));
  assert(world.staticGeo.length%13===0);assert(renderArgs.dynamic.length%13===0);
  let actual={world,renderArgs,shaders:ctx.CinematicLab.shaders}; // capture exact scene before exercising pause
- key('Escape','Escape');assert.equal(elements.overlay.dataset.type,'pause');key('Escape','Escape');assert(elements.overlay.hidden);
+ key('Escape','Escape');assert.equal(elements.overlay.dataset.type,'pause');
+ const beforeHelp=elements.stage.textContent;
+ elements.help.on('click');assert.equal(elements.overlay.dataset.type,'how');
+ elements.primary.on('click');assert.equal(elements.overlay.dataset.type,'pause');
+ assert.equal(elements.stage.textContent,beforeHelp);
+ key('Escape','Escape');assert(elements.overlay.hidden);
  elements.actBtn.on('click');frame();
  clicks.blur();assert.equal(elements.overlay.dataset.type,'pause');
  console.log('PASS UI and captured geometry:',level+1,phase?'ECHO':'ORIGIN',w+'x'+h,'static tris',world.staticGeo.length/39,'dynamic tris',actual.renderArgs.dynamic.length/39);
