@@ -38,6 +38,10 @@ function createScene(w,h,level,phase,first=false){
  stick.on('pointermove',{pointerId:2,clientX:15,clientY:15});
  stick.on('pointercancel',{pointerId:2});assert.equal(knob.style.transform,firstPointer);
  stick.on('pointerup',{pointerId:1});assert.equal(knob.style.transform,'');
+ let spacePrevented=false;const beforeScore=elements.score.textContent;
+ clicks.keydown({key:' ',code:'Space',repeat:false,target:{tagName:'BUTTON'},preventDefault(){spacePrevented=true}});
+ assert.equal(spacePrevented,false,'focused buttons retain native Space activation');
+ assert.equal(elements.score.textContent,beforeScore,'Space on a control must not vault');
  elements.actBtn.on('click');frame();
  clicks.blur();assert.equal(elements.overlay.dataset.type,'pause');
  console.log('PASS UI and captured geometry:',level+1,phase?'ECHO':'ORIGIN',w+'x'+h,'static tris',world.staticGeo.length/39,'dynamic tris',actual.renderArgs.dynamic.length/39);
