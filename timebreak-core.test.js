@@ -9,3 +9,20 @@ let defend=C.create(3,6);defend.anchorMask=3;defend.anchors=2;defend.x=defend.wo
 let shock=C.create(3,10);shock.anchorMask=3;shock.anchors=2;shock.x=shock.world.boss[0];shock.z=shock.world.boss[2];shock.y=shock.world.boss[1]+.28;shock.disabled=new Set(shock.mobs.map((_,i)=>i));for(let n=0;n<200&&shock.mode==='run';n++)C.step(shock,1/60,{});assert.equal(shock.mode,'lost');assert.match(shock.message,/shockwave/);
 let mob=C.create(0,4),e=mob.mobs[0],origin=[e.x,e.z];mob.x=e.x-2.5;mob.z=e.z;mob.y=e.y-.3;for(let n=0;n<20;n++)C.step(mob,1/60,{});assert(Math.hypot(e.x-origin[0],e.z-origin[1])>.01);assert(Math.hypot(e.x-e.homeX,e.z-e.homeZ)<=.651);
 console.log('PASS: bounded patrol and chase, boss cooldown, shockwave, no post-defeat negative HP.');
+
+let score=C.create(0,451);score.disabled=new Set(score.mobs.map((_,i)=>i));
+for(let n=0;n<60;n++)C.step(score,1/60,{});
+assert.equal(score.score,0,'waiting cannot earn score');
+assert(C.action(score,'act'));
+for(let n=0;n<70;n++)C.step(score,1/60,{});
+assert.equal(score.score,0,'stationary vault cannot earn score');
+for(let n=0;n<30;n++)C.step(score,1/60,{forward:true});
+for(let n=0;n<30;n++)C.step(score,1/60,{});
+const reached=score.bestDepth, earned=score.score;
+assert(reached>1);
+for(let n=0;n<14;n++)C.step(score,1/60,{back:true});
+for(let n=0;n<20;n++)C.step(score,1/60,{});
+assert.equal(score.score,earned,'backtracking cannot earn score');
+assert.equal(score.bestDepth,reached);
+assert.equal(C.retry(score).bestDepth,0);
+console.log('PASS: score rewards new route progress, not idle time, repeated vaults or backtracking.');
