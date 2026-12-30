@@ -45,6 +45,9 @@ function createScene(w,h,level,phase,first=false){
  assert.equal(elements.score.textContent,beforeScore,'Space on a control must not vault');
  elements.actBtn.on('click');frame();
  clicks.blur();assert.equal(elements.overlay.dataset.type,'pause');
+ assert.equal(elements.returnMenu.hidden,false);const priorUnlock=storage.get('timebreak-unlocked');
+ elements.returnMenu.on('click');assert.equal(elements.overlay.dataset.type,'menu');assert.equal(elements.returnMenu.hidden,true);assert.equal(storage.get('timebreak-unlocked'),priorUnlock);
+ elements.stageSelect.children.find(b=>Number(b.dataset.level)===level).on('click');frame();assert(elements.overlay.hidden);assert.equal(elements.relics.textContent,'0/'+ctx.TimebreakWorld.make(level,451).anchors.length);
  console.log('PASS UI and captured geometry:',level+1,phase?'ECHO':'ORIGIN',w+'x'+h,'static tris',world.staticGeo.length/39,'dynamic tris',actual.renderArgs.dynamic.length/39);
  return actual;
 }
