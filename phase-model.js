@@ -27,15 +27,18 @@ const expeditionObjectives=['collect','sequence','escape','boss'];
 // layouts. Each ring has two independent routes and a stable central pad where
 // the player can safely change timelines. Complexity and difficulty are bounded.
 function expedition(index,seed){
- const r=rng(mixSeed(index,seed)),style=(index-4)%4,difficulty=difficultyFor(index),rings=index<8?2+(style===2?1:0):3+(index>=20&&r()>.55?1:0);
+ const r=rng(mixSeed(index,seed)),style=(index-4)%4,difficulty=difficultyFor(index),rings=index<8?2+(style===2?1:0):3+(index>=12&&r()>(index<20?.55:.25)?1:0);
  const nodes={S:[0,0,0],A:[0,0,4]},edges=[['S','A',3,'walk']],anchors=[],choices=[];
  let hub='A',z=4,height=0;
  for(let j=0;j<rings;j++){
   const left='L'+j,right='R'+j,to=j===rings-1?'C':'H'+j,span=3.7+Math.floor(r()*3)*.5,depth=3.7+Math.floor(r()*3)*.45;
   const up=style===2?(.55+r()*.5):style===3?(r()<.25?.35:0):r()<.30?.25:0;
   const branchHeight=height+up*.48;
-  nodes[left]=[-span+(r()-.5)*.5,branchHeight,z+depth];nodes[right]=[span+(r()-.5)*.5,branchHeight,z+depth];
-  const nextHeight=height+up,zNext=z+depth*2;nodes[to]=[(r()-.5)*.45,nextHeight,zNext];
+  // Later expeditions use staggered/asymmetric branches and off-centre hubs.
+  // The centre-to-branch span stays bounded to preserve safe physical routes.
+  const varied=index>=12,leftOffset=varied?(r()-.5)*.6:0,rightOffset=varied?(r()-.5)*.6:0,stagger=varied?(r()-.5)*.9:0;
+  nodes[left]=[-span+leftOffset+(r()-.5)*.5,branchHeight,z+depth+stagger];nodes[right]=[span+rightOffset+(r()-.5)*.5,branchHeight,z+depth-stagger];
+  const nextHeight=height+up,zNext=z+depth*2;nodes[to]=[(r()-.5)*(varied?1.5:.45),nextHeight,zNext];
   const orientation=r()<.5?0:1,leftPhase=orientation,rightPhase=1-orientation;
   const easyEntry=j===0?'walk':r()<.50?'vault':'walk';
   const entryL=easyEntry,entryR=j>0&&r()<.58?'dash':'walk';

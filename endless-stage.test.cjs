@@ -29,3 +29,9 @@ const old=C.create(3,17);old.mode='won';old.unlocked=4;const e=C.next(old);asser
 const high=M.make(M.MAX_LEVEL-1,2147483647);assert(M.findSolution(high));assert(M.validLevel(M.MAX_LEVEL));assert(!M.validLevel(M.MAX_LEVEL+1));assert.throws(()=>W.make(Infinity),RangeError);
 assert(M.difficultyFor(20)>M.difficultyFor(4));assert.equal(M.difficultyFor(M.MAX_LEVEL),4.65);
 console.log(JSON.stringify({graphs,paths,distinctVariants:distinct.size,distinctLayouts:layouts.size,maxTime,minHeadroom:+minHeadroom.toFixed(2),maxNodes,maxGuards,consecutiveClears:24,stage8Objective:W.make(7,1).objective,distantIndex:1000000,difficultyCap:M.difficultyFor(M.MAX_LEVEL)},null,2));
+
+const extended=Array.from({length:32},(_,i)=>M.make(12+i%8,i+1));
+assert(extended.some(m=>Object.keys(m.nodes).length===15),'later stages introduce 4-ring routes before Stage 20');
+assert(extended.some(m=>Object.keys(m.nodes).filter(k=>k.startsWith('L')).some(k=>Math.abs(m.nodes[k][2]-m.nodes['R'+k.slice(1)][2])>.2)),'later branch depths are visibly staggered');
+assert(extended.every(m=>Object.keys(m.nodes).length<=15&&M.findSolution(m)),'geometry stays bounded and graph reachable');
+console.log('PASS: early later-stage extension and asymmetric branching across 32 seeds.');
