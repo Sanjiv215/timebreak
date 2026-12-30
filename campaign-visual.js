@@ -23,4 +23,5 @@ function lampOffsets(world){const result=[];
 }
 function facing(previous,vx,vz,dt){if(Math.hypot(vx,vz)<.13)return previous;const target=Math.atan2(-vx,-vz),error=Math.atan2(Math.sin(target-previous),Math.cos(target-previous));return previous+error*(1-Math.exp(-18*clamp(dt,0,.18)));}
 function gait(t,speed,grounded){const run=clamp(speed/6.2,0,1);const strength=grounded?run:run*.38;const wave=Math.sin(t*11),opp=Math.cos(t*11);return {run,strength,bob:grounded?Math.abs(opp)*.065*run:0,lean:.075*run,legs:[-1,1].map((side)=>({side,footZ:side*wave*.33*strength,footLift:Math.max(0,-side*opp)*.16*strength,kneeZ:side*wave*.12*strength-.095*strength,armZ:-side*wave*.27*strength,elbowZ:-side*wave*.14*strength-.045*strength}))};}
-return {overlap,intersectsRoute,lampOffsets,facing,gait};});
+function clockState(budget,elapsed){const fraction=clamp((budget-elapsed)/Math.max(1,budget),0,1);return{fraction,seconds:Math.max(0,Math.ceil(budget-elapsed)),pressure:fraction<=.1?'critical':fraction<=.25?'low':'normal'};}
+return {overlap,intersectsRoute,lampOffsets,facing,gait,clockState};});
