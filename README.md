@@ -71,3 +71,5 @@ Optional gamepad permissions gracefully fall back to keyboard/touch if the brows
 
 ### Performance scoring (review candidate)
 New route depth earns points once, along with objectives and successful escapes. Finishing with at least 45% of the clock remaining earns Gold, at least 25% earns Silver, otherwise Bronze; a bounded time bonus rewards fast clears. New performance best scores use a separate local namespace so existing unlocks and old best scores are not erased or mixed.
+
+Optional **Rush** mode is selected from the menu and retained locally. It restores the original full guardian pressure rate and reduces the Standard countdown by 15%. Geometry and movement are unchanged; Standard remains the default, retries retain their mode, and performance records are kept separate.

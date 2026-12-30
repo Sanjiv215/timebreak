@@ -36,3 +36,16 @@ assert.equal(clear.mode,'won');assert.equal(clear.completion.rank,'GOLD');assert
 const finalScore=clear.score;C.step(clear,1/60,{});assert.equal(clear.score,finalScore,'completion bonus is granted once');
 assert.equal(C.retry(clear).completion,null);
 console.log('PASS: bounded time rewards, medal thresholds, one-shot completion and reset.');
+
+for(const level of [0,1,2,3,4,7,12,23]){
+ const normal=C.create(level,451),rush=C.create(level,451,0,true);
+ assert.equal(rush.world.challenge,true);assert.equal(rush.world.pressureRate,1);
+ assert(Math.abs(rush.world.budget/normal.world.budget-.85)<1e-8);
+ assert.deepEqual(rush.world.nodes,normal.world.nodes);assert.deepEqual(rush.world.enemies,normal.world.enemies);
+ assert(C.retry(rush).world.challenge);rush.mode='won';assert(C.next(rush).world.challenge);
+}
+const {run}=require('./route-test.cjs');let rushPaths=0;
+for(const level of [0,1,2,3,4,7,12,23])for(const seed of [1,2,3,451,2147483647]){
+ const route=run(level,seed,1/60,true);assert.equal(route.mode,'won',JSON.stringify(route));rushPaths++;
+}
+console.log('PASS: Rush preserves route geometry, tightens pressure and remains traversable ('+rushPaths+' input-driven routes).');

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const C=require('./timebreak-core'),M=require('./phase-model');
-function run(level,seed,dt=1/60){
- const s=C.create(level,seed), model=M.make(level,seed), solution=M.findSolution(model);
+function run(level,seed,dt=1/60,challenge=false){
+ const s=C.create(level,seed,0,challenge), model=M.make(level,seed), solution=M.findSolution(model);
  let here='S',last='';
  function sim(input={},n=1){for(let i=0;i<n&&s.mode==='run';i++)C.step(s,dt,input);}
  for(const act of solution.path){

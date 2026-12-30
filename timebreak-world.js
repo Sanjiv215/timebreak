@@ -3,7 +3,7 @@
 const PRESSURE_RATE=.85;
 const themes=[{set:'yard'},{set:'water'},{set:'spire'},{set:'core'}];
 function pos(v){return[v[0]*1.05,v[1]*1.28,-v[2]*2.15]}
-function make(index,seed=1){if(!Model.validLevel(index))throw RangeError('Unknown stage');const model=Model.make(index,seed),raw=model,nodes={};for(const[id,v]of Object.entries(raw.nodes))nodes[id]=pos(v);
+function make(index,seed=1,challenge=false){if(!Model.validLevel(index))throw RangeError('Unknown stage');const model=Model.make(index,seed),raw=model,nodes={},pressureRate=challenge===true?1:PRESSURE_RATE;for(const[id,v]of Object.entries(raw.nodes))nodes[id]=pos(v);
 const pads=Object.keys(nodes).map(id=>({kind:'pad',id,x:nodes[id][0],y:nodes[id][1],z:nodes[id][2],w:3.8,l:3.8,phase:3}));
 const bridges=[[],[]],obstacles=[],edgeInfo=[];
 for(let i=0;i<model.edges.length;i++){const e=model.edges[i],a=nodes[e[0]],b=nodes[e[1]],dx=b[0]-a[0],dz=b[2]-a[2],length=Math.hypot(dx,dz),yaw=Math.atan2(dx,dz),v=model.variation[i]||{delay:0,guardian:false};let parts=e[3]==='dash'?[{side:-1},{side:1}]:[{side:0}];
@@ -14,6 +14,6 @@ if(v.guardian)obstacles.push({kind:'drone',x:a[0]*.35+b[0]*.65,y:(a[1]+b[1])*.5+
 edgeInfo.push({from:e[0],to:e[1],kind:e[3],phaseMask:e[2],delay:v.delay||0,guardian:!!v.guardian});}
 const anchors=raw.anchors.map((a,i)=>({...a,pos:nodes[a.node],index:i}));
 let enemies=obstacles.filter(o=>o.kind==='drone');if(index<3){let edge=model.edges[Math.min(model.edges.length-1,2+index*2)],a=nodes[edge[0]],b=nodes[edge[1]];enemies.push({kind:'drone',x:(a[0]+b[0])*.5,y:(a[1]+b[1])*.5+1.05,z:(a[2]+b[2])*.5,phase:((seed+index)>>>0)%2});}
-return{index,id:raw.id,name:raw.name,objective:raw.objective,goal:raw.goal,budget:raw.budget*1.35/PRESSURE_RATE,theme:themes[model.style],style:model.style,difficulty:model.difficulty,mechanics:model.mechanics,seed:seed|0,nodes,pads,bridges,obstacles,enemies,anchors,gate:nodes.X,boss:nodes.C||nodes.X,edgeInfo};}
+return{index,id:raw.id,name:raw.name,objective:raw.objective,goal:raw.goal,budget:raw.budget*1.35/pressureRate,pressureRate,challenge:challenge===true,theme:themes[model.style],style:model.style,difficulty:model.difficulty,mechanics:model.mechanics,seed:seed|0,nodes,pads,bridges,obstacles,enemies,anchors,gate:nodes.X,boss:nodes.C||nodes.X,edgeInfo};}
 return{make,themes,pos,PRESSURE_RATE};
 });
