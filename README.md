@@ -68,3 +68,6 @@ The new difficulty setting applies a 0.85 pressure rate (15% reduction in select
 
 ### V1.4.3 — browser availability and narrow viewports
 Optional gamepad permissions gracefully fall back to keyboard/touch if the browser denies them. A lost WebGL context pauses gameplay and the countdown, presents a recovery message, and rebuilds graphics when the browser restores the context; players explicitly resume afterwards. If restoration fails, reload from saved completed progress. Compressed 640×360 and mobile landscape layout remains within the iframe; no change to game difficulty, content, audio, scoring or movement. This is an offline local candidate, not a portal SDK integration or platform acceptance.
+
+### Performance scoring (review candidate)
+New route depth earns points once, along with objectives and successful escapes. Finishing with at least 45% of the clock remaining earns Gold, at least 25% earns Silver, otherwise Bronze; a bounded time bonus rewards fast clears. New performance best scores use a separate local namespace so existing unlocks and old best scores are not erased or mixed.

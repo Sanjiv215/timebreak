@@ -26,3 +26,13 @@ assert.equal(score.score,earned,'backtracking cannot earn score');
 assert.equal(score.bestDepth,reached);
 assert.equal(C.retry(score).bestDepth,0);
 console.log('PASS: score rewards new route progress, not idle time, repeated vaults or backtracking.');
+
+assert.deepEqual(C.performanceAward(40,20),{rank:'GOLD',bonus:200});
+assert.deepEqual(C.performanceAward(40,30),{rank:'SILVER',bonus:100});
+assert.deepEqual(C.performanceAward(40,39),{rank:'BRONZE',bonus:10});
+let clear=C.create(0,451);clear.disabled=new Set(clear.mobs.map((_,i)=>i));clear.anchorMask=3;clear.anchors=2;[clear.x,clear.y,clear.z]=clear.world.gate;clear.y+=.28;clear.elapsed=clear.world.budget*.5;
+C.step(clear,1/60,{});
+assert.equal(clear.mode,'won');assert.equal(clear.completion.rank,'GOLD');assert(clear.completion.bonus>190);
+const finalScore=clear.score;C.step(clear,1/60,{});assert.equal(clear.score,finalScore,'completion bonus is granted once');
+assert.equal(C.retry(clear).completion,null);
+console.log('PASS: bounded time rewards, medal thresholds, one-shot completion and reset.');
