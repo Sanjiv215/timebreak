@@ -77,3 +77,6 @@ Optional **Rush** mode is selected from the menu and retained locally. It restor
 Stage 13 onward can generate longer four-ring routes earlier, with staggered branch depths and offset junctions rather than only symmetric left/right pairs. The 15-pad/4-guardian scene caps and automatic reachability checks remain in place. Opening campaign stages and their seed layouts are unchanged.
 
 The pause, retry and victory screens now offer Stage Select without a page reload. Returning ends the current attempt while retaining all completed unlocks and saved performances.
+
+### Input and action feedback review
+Both modes now share an exclusive touch joystick with a small radial centre deadzone, valid diagonal bounds and cancellation when the screen pauses or changes mode. Touch release, focus loss and recovery do not retain old pointer ownership. Keyboard menu controls retain their native behaviour. Campaign actions now display actual vault/air dash readiness, cooldown or nearby guardian warning, with a distinct extra ring for a relay that is currently solid and a mint ring when the exit is unlocked. Physics, collision rules and action timing are unchanged.

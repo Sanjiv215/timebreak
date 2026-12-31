@@ -20,7 +20,7 @@ function createScene(w,h,level,phase,first=false){
  else{const select=elements.stageSelect.children;assert(select.length>=4&&select.length<=8);select.find(b=>Number(b.dataset.level)===level).on('click');frame();assert(elements.overlay.hidden)}
  const key=(k,code)=>clicks.keydown({key:k,code,repeat:false,preventDefault(){}});
  if(phase){key('q','KeyQ');frame();}
- assert.equal(elements.timeline.textContent,phase?'ECHO':'ORIGIN');assert.equal(elements.timerPill.dataset.pressure,'normal');assert.equal(elements.clockLabel.textContent,'COLLAPSE');assert(Number.parseFloat(elements.clockFill.style.width)>90);
+ assert.equal(elements.actionCue.dataset.ready,'true');assert.equal(elements.actionCue.textContent,'VAULT READY');assert.equal(elements.actBtn.dataset.ready,'true');assert.equal(elements.timeline.textContent,phase?'ECHO':'ORIGIN');assert.equal(elements.timerPill.dataset.pressure,'normal');assert.equal(elements.clockLabel.textContent,'COLLAPSE');assert(Number.parseFloat(elements.clockFill.style.width)>90);
  assert.equal(elements.stage.textContent.startsWith('STAGE '+String(level+1).padStart(2,'0')+' ·'),true);
  assert(world.staticGeo.length>0);assert.equal(world.offsets.length,66);assert(renderArgs.dynamic.length>0);
  for(const a of [world.staticGeo,world.instance,world.offsets,renderArgs.dynamic,renderArgs.particles])assert(a.every(Number.isFinite));
@@ -48,7 +48,7 @@ function createScene(w,h,level,phase,first=false){
  clicks.keydown({key:' ',code:'Space',repeat:false,target:{tagName:'BUTTON'},preventDefault(){spacePrevented=true}});
  assert.equal(spacePrevented,false,'focused buttons retain native Space activation');
  assert.equal(elements.score.textContent,beforeScore,'Space on a control must not vault');
- elements.actBtn.on('click');frame();
+ elements.actBtn.on('click');frame();assert.equal(elements.actionCue.dataset.ready,'false');assert.match(elements.actionCue.textContent,/RECHARGE/);
  clicks.blur();assert.equal(elements.overlay.dataset.type,'pause');
  assert.equal(elements.returnMenu.hidden,false);const priorUnlock=storage.get('timebreak-unlocked');
  elements.returnMenu.on('click');assert.equal(elements.overlay.dataset.type,'menu');assert.equal(elements.returnMenu.hidden,true);assert.equal(storage.get('timebreak-unlocked'),priorUnlock);

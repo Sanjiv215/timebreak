@@ -49,3 +49,13 @@ for(const level of [0,1,2,3,4,7,12,23])for(const seed of [1,2,3,451,2147483647])
  const route=run(level,seed,1/60,true);assert.equal(route.mode,'won',JSON.stringify(route));rushPaths++;
 }
 console.log('PASS: Rush preserves route geometry, tightens pressure and remains traversable ('+rushPaths+' input-driven routes).');
+
+// HUD reflects precisely the same decision the input action uses.
+{
+ const s=C.create(0,31);assert.equal(C.actionStatus(s),'vault');assert(C.action(s,'act'));assert.equal(C.actionStatus(s),'cooldown');assert.equal(C.action(s,'act'),false);
+ s.cooldown=0;s.dash=.2;assert.equal(C.actionStatus(s),'dashing');assert.equal(C.action(s,'act'),false);
+ s.dash=0;assert.equal(C.actionStatus(s),'air-dash');assert(C.action(s,'act'));assert.equal(C.actionStatus(s),'cooldown');
+ s.cooldown=0;s.mobs=[{x:s.x,z:s.z}];assert.equal(C.actionStatus(s),'guardian');assert.equal(C.action(s,'act'),false);s.disabled.add(0);s.grounded=true;assert.equal(C.actionStatus(s),'vault');
+ s.mode='pause';assert.equal(C.actionStatus(s),'paused');assert.equal(C.action(s,'act'),false);
+}
+console.log('PASS action readiness agrees with vault, air dash, cooldown, guardian and pause behaviour.');
