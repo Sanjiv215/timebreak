@@ -6,4 +6,11 @@ function protect(canvas,{suspend,rebuild},doc=document){let lost=false,priorFocu
  canvas.addEventListener('webglcontextrestored',()=>{if(!lost)return;try{rebuild();lost=false;panel.hidden=true;const resume=doc.getElementById("primary")||doc.getElementById("start");if(resume&&!resume.disabled&&resume.offsetParent!==null)resume.focus();else priorFocus?.focus?.();}catch{message.textContent='Graphics could not recover. Reload to continue from your last completed stage.';}});
  doc.addEventListener('keydown',e=>{if(lost){if(e.key==='Tab'){e.preventDefault();reload.focus();}else if(e.target!==reload||!['Enter',' '].includes(e.key))e.preventDefault();e.stopImmediatePropagation();}},true);
  return{isLost:()=>lost};}
-return{gamepadReader,protect};});
+// Own one real pointer for the entire drag. Surface changes must invalidate it.
+function bindStick(stick,knob,onChange,canStart=()=>true){let owner=null;
+ function reset(){const previous=owner;owner=null;onChange(0,0);knob.style.transform='';if(previous!==null){try{stick.releasePointerCapture?.(previous)}catch{}}}
+ function move(e){const r=stick.getBoundingClientRect(),lim=Math.min(r.width,r.height)*.34,dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;if(!(lim>0)||!Number.isFinite(dx)||!Number.isFinite(dy)){reset();return;}const mag=Math.hypot(dx,dy),q=mag>lim?lim/mag:1;const scaled=Math.min(1,mag/lim),dead=.08,power=scaled<=dead?0:(scaled-dead)/(1-dead);onChange(mag?dx/mag*power:0,mag?dy/mag*power:0);knob.style.transform='translate('+dx*q+'px,'+dy*q+'px)';}
+ stick.addEventListener('pointerdown',e=>{if(owner!==null||!canStart()||(e.button!==undefined&&e.button!==0))return;owner=e.pointerId;try{stick.setPointerCapture(e.pointerId)}catch{reset();return;}move(e)});
+ stick.addEventListener('pointermove',e=>{if(e.pointerId===owner){if(canStart())move(e);else reset()}});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(event,e=>{if(e.pointerId===owner)reset()});return{reset};}
+return{gamepadReader,protect,bindStick};});

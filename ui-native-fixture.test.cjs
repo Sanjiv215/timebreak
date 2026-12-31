@@ -38,7 +38,12 @@ function createScene(w,h,level,phase,first=false){
  stick.on('pointerdown',{pointerId:2,clientX:10,clientY:44});
  stick.on('pointermove',{pointerId:2,clientX:15,clientY:15});
  stick.on('pointercancel',{pointerId:2});assert.equal(knob.style.transform,firstPointer);
- stick.on('pointerup',{pointerId:1});assert.equal(knob.style.transform,'');
+ // Pause during drag, then resume and acquire a new pointer before any old pointerup.
+ clicks.keydown({key:'Escape',code:'Escape',repeat:false,preventDefault(){}});assert.equal(knob.style.transform,'');
+ stick.on('pointermove',{pointerId:1,clientX:10,clientY:44});assert.equal(knob.style.transform,'');
+ elements.primary.on('click');stick.on('pointerdown',{pointerId:3,clientX:10,clientY:44});assert.notEqual(knob.style.transform,'');
+ const newPointer=knob.style.transform;stick.on('pointerup',{pointerId:1});assert.equal(knob.style.transform,newPointer);
+ stick.on('pointerup',{pointerId:3});assert.equal(knob.style.transform,'');
  let spacePrevented=false;const beforeScore=elements.score.textContent;
  clicks.keydown({key:' ',code:'Space',repeat:false,target:{tagName:'BUTTON'},preventDefault(){spacePrevented=true}});
  assert.equal(spacePrevented,false,'focused buttons retain native Space activation');
