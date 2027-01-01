@@ -40,7 +40,7 @@ python3 tools/blender/reproduce.py
 python3 tools/blender/pack-meshes.py
 ```
 
-All artwork and models in the game are original procedural work for Timebreak. No third-party model, texture, soundtrack or audio was imported. No public reuse license has been selected by the owner.
+All artwork and models in the game are original procedural work for Timebreak. No third-party model, texture, soundtrack or audio was imported. See the copyright and permitted-use notice below.
 
 ## Verification
 
@@ -80,3 +80,7 @@ The pause, retry and victory screens now offer Stage Select without a page reloa
 
 ### Input and action feedback review
 Both modes now share an exclusive touch joystick with a small radial centre deadzone, valid diagonal bounds and cancellation when the screen pauses or changes mode. Touch release, focus loss and recovery do not retain old pointer ownership. Keyboard menu controls retain their native behaviour. Campaign actions now display actual vault/air dash readiness, cooldown or nearby guardian warning, with a distinct extra ring for a relay that is currently solid and a mint ring when the exit is unlocked. Physics, collision rules and action timing are unchanged.
+
+## Copyright
+
+Copyright © 2027 Sanjiv Prasad. All rights reserved. See [COPYRIGHT.md](COPYRIGHT.md) for permitted personal gameplay and applicable exceptions.
