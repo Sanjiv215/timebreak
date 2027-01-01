@@ -1,0 +1,46 @@
+/* Vault dossier: monochrome instrument steel, archival ivory and copper.
+   Amber identifies Origin, lavender identifies Echo, red is always danger. */
+:root{color-scheme:dark;--ink:#f2ead6;--muted:#c5bbaa;--amber:#efbb62;--blue:#b8b6f4;--line:#97897466;--graphite:#272827;--carbon:#151716;--ivory:#e9deca;--brass:#c28b42;--dossier:#202321;--signal:#e9ae42;--purple:#beb7ec;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+html,body[data-ui]{background:#191b19;color:var(--ink)}
+body[data-ui]{background-image:repeating-linear-gradient(90deg,transparent 0,transparent 31px,#eee4cd08 31px,#eee4cd08 32px),repeating-linear-gradient(0deg,transparent 0,transparent 31px,#eee4cd08 31px,#eee4cd08 32px);font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+[data-ui] .shell{gap:12px}
+[data-ui] .mast,[data-ui=heist] header{padding:9px 12px;border-bottom:2px solid var(--brass);background:#222421;color:var(--ivory)}
+[data-ui] .brand,[data-ui=heist] header h1{letter-spacing:.12em;font-weight:800;font-size:17px}
+[data-ui] .brand small,[data-ui=heist] header small{color:#c3b9a6;font-size:9px;letter-spacing:.09em}
+[data-ui] .mark{width:24px;height:23px;clip-path:polygon(0 39%,45% 0,100% 0,56% 55%,100% 55%,58% 100%,0 100%,42% 45%);background:#e9ae42}
+[data-ui] .mission{color:#d8ceb9;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+[data-ui] .frame,[data-ui] .board{border:2px solid #746b59;border-radius:0;background:#1a1d1a;box-shadow:6px 6px 0 #090c0a77}
+[data-ui] .overlay{background:#101311a8;backdrop-filter:none;justify-items:start;padding:clamp(16px,4vw,55px)}
+[data-ui] .card{position:relative;border:0;border-left:5px solid var(--brass);border-radius:0;background:#242623;color:var(--ivory);box-shadow:6px 6px 0 #d2b87975;backdrop-filter:none;padding:24px 27px}
+[data-ui=heist] .card{width:min(430px,100%)}
+[data-ui] .card:before{content:"CASE FILE / ACTIVE";display:block;color:#dcc69a;font:700 10px ui-monospace,monospace;letter-spacing:.19em;padding-bottom:8px;border-bottom:1px dashed #b8a47e66;margin-bottom:12px}
+[data-ui] .card .eyebrow{color:#f0c777;font:700 10px ui-monospace,monospace;letter-spacing:.14em}
+[data-ui] .card h1,[data-ui] .card h2{font-family:"Arial Narrow","Avenir Next Condensed",Impact,sans-serif;letter-spacing:-.03em;color:#f3e9d4;font-weight:900;line-height:.94;margin:9px 0 15px}
+[data-ui] .card h1 em{color:#efbb62}
+[data-ui] .card p{font:12px/1.6 ui-monospace,monospace;color:#d2c9b5}
+[data-ui] .manual{color:#d7ccb4;border-top:1px dashed #ad9a7366;border-bottom:1px dashed #ad9a7366;padding:8px 0;margin:12px 0}
+[data-ui] .manual span{border:none;padding:0}[data-ui] .manual b{color:#e9bb68}
+[data-ui] .btn,[data-ui] .primary,[data-ui] .secondary,[data-ui] .action,[data-ui] .arena button{border-radius:0;font-family:ui-monospace,monospace;letter-spacing:.035em;box-shadow:none;border:1px solid #b49a6b;background:#292d2a;color:#f4e8cf}
+[data-ui] .primary{background:#e5b45a;color:#221e15;border:1px solid #f1c875;font-weight:900}
+[data-ui] .primary:hover{background:#f0c777;color:#221e15}
+[data-ui] .help,[data-ui] .secondary{background:#2c302c;color:#f4e8cf}
+[data-ui] .btn:focus-visible,[data-ui] button:focus-visible{outline:3px solid #f4ca77;outline-offset:3px}
+[data-ui] .arena button[aria-pressed=true]{background:#e5b45a;color:#221e15;border-color:#f1c875}
+[data-ui] .pill,[data-ui] .stat{background:#202521f2;border:1px solid #9c937b;border-radius:0;border-top:3px solid #b28a4c;box-shadow:none}
+[data-ui] .pill small,[data-ui] .stat span{color:#d3c8b4;letter-spacing:.08em;font-family:ui-monospace,monospace}
+[data-ui] .pill b,[data-ui] .stat b{font-family:ui-monospace,monospace;font-weight:800;color:#f5ecd7}
+[data-ui] .phase,[data-ui] .pill b.phase,[data-ui] .accent{color:#f2b95b}
+[data-ui] .phase.echo,[data-ui] .pill b.phase.echo,[data-ui] .violet,.map-label.inactive{color:#beb7ec}
+[data-ui] .danger{color:#ff8a75}
+[data-ui] .hint,[data-ui] .relay-guide,[data-ui] .legend{background:#202521ef;color:#e8dcc3;border:1px solid #a5946c;border-radius:0;font-family:ui-monospace,monospace;box-shadow:none}
+[data-ui] .pause,[data-ui] .sound-toggle{background:#202521;color:#f1e4c8;border:1px solid #a5946c;border-radius:0;font:700 10px ui-monospace,monospace}
+[data-ui] .map-label{background:#202521ed;border:1px solid #aa9f84;border-radius:0;color:#ffebbf;font:700 11px ui-monospace,monospace}
+[data-ui] .map-label.active{border-color:#f5c66d;color:#fff0d0}
+[data-ui] .tag{border-radius:0;color:#e8b65c}
+[data-ui] .stick{background:#202421e8;border-color:#b39e76;box-shadow:none}
+[data-ui] .knob{background:#e2bb73;box-shadow:inset 0 0 0 2px #7b674c}
+[data-ui] .touchbtn,[data-ui] .action{color:#f5e8ca;border-color:#bca575;background:#35382e}
+[data-ui] .touchbtn.phase.echo{background:#514d72}
+[data-ui] .foot,[data-ui=heist] footer{color:#c5bca8;font-family:ui-monospace,monospace}
+@media(max-width:650px){[data-ui] .shell{gap:7px}[data-ui] .mast,[data-ui=heist] header{padding:7px 8px}[data-ui] .brand,[data-ui=heist] header h1{font-size:13px}[data-ui] .mission,[data-ui] .brand small,[data-ui=heist] header small{font-size:8px}[data-ui] .mark{width:18px;height:18px}[data-ui] .overlay{justify-items:center;padding:11px}[data-ui] .card{padding:15px 17px;border-left-width:4px;box-shadow:4px 4px 0 #d2b87975}[data-ui] .card:before{font-size:8px;padding-bottom:6px;margin-bottom:7px}[data-ui] .card p{font-size:11px}[data-ui] .card h1,[data-ui] .card h2{margin:7px 0 9px}[data-ui] .pill,[data-ui] .stat{border-top-width:2px}[data-ui] .pill small,[data-ui] .stat span{letter-spacing:.02em}[data-ui] .hint{font-size:10px}[data-ui] .frame,[data-ui] .board{box-shadow:3px 3px 0 #090c0a77}}
+@media(max-height:520px) and (orientation:landscape){[data-ui] .shell{gap:4px}[data-ui] .mast,[data-ui=heist] header{padding:4px 8px}[data-ui] .overlay{padding:9px}[data-ui] .card{padding:10px 16px}[data-ui] .card:before{font-size:8px;padding-bottom:5px;margin-bottom:5px}[data-ui] .card p{font-size:10px;line-height:1.45;margin-bottom:8px}}
