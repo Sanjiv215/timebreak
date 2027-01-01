@@ -26,7 +26,7 @@ function create(mode,button,host=globalThis){
  try{muted=storage().getItem(PREF)==='1';}catch{}
  function refresh(){if(!button)return;button.textContent=muted?'SOUND OFF':'SOUND ON';button.setAttribute('aria-pressed',String(!muted));button.setAttribute('aria-label','Sound effects '+(muted?'off':'on'));}
  function level(){if(master){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(muted||host.document?.hidden?0:volume,t,.012);}}
- function setMuted(v){muted=!!v;if(muted)pending=[];try{storage().setItem(PREF,muted?'1':'0');}catch{}refresh();level();}
+ function setMuted(v,persist=true){muted=!!v;if(muted)pending=[];if(persist){try{storage().setItem(PREF,muted?'1':'0');}catch{}}refresh();level();}
  function tone(t,start,end,dur,amp,type='sine'){
   const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(start,t);o.frequency.exponentialRampToValueAtTime(end,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(master);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+dur+.025);
  }
@@ -62,6 +62,10 @@ function create(mode,button,host=globalThis){
  }
  const doc=host.document;
  if(doc){for(const name of ['pointerdown','keydown','click'])doc.addEventListener(name,e=>{if(e.isTrusted)unlock();},true);doc.addEventListener('visibilitychange',level);}
+ // Campaign and Rift Heist share this preference across same-origin tabs.
+ if(host.addEventListener)host.addEventListener('storage',e=>{
+  try{if(e.storageArea!==storage()||(e.key!==PREF&&e.key!==null))return;setMuted(e.key===PREF&&e.newValue==='1',false);}catch{}
+ });
  if(button)button.addEventListener('click',()=>{setMuted(!muted);if(!muted)unlock();});
  refresh();
  return {observe(s){const next=snapshot(s,mode);transitions(previous,next,mode).forEach(play);previous=next;},reset(s){previous=snapshot(s,mode);play('start');},setMuted};
