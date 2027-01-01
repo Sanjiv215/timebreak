@@ -52,3 +52,15 @@ body[data-ui]{background-image:repeating-linear-gradient(90deg,transparent 0,tra
 @media(max-height:520px) and (orientation:landscape){
  [data-ui=campaign] .shell{height:calc(100svh - 6px);grid-template-rows:auto minmax(0,1fr) auto}
 }
+/* Integrated campaign includes Rush and stage selectors: leave them visible
+   on desktop. Readiness is ivory; pressure remains amber/red with labels. */
+@media(min-width:651px) and (min-height:521px){
+ [data-ui] .overlay{padding:clamp(12px,2vh,22px) clamp(16px,4vw,55px)}
+}
+[data-ui] .action-cue{border-radius:0;background:#302a22;color:#e9d4ac}
+[data-ui] .action-cue[data-ready="true"]{border-color:#e6d2a1;background:#30352c;color:#f5eacb}
+[data-ui] .touchbtn[data-ready="true"]{border-color:#e6d2a1}
+[data-ui] .clock-track{background:#5b594b;border-radius:0}
+[data-ui] .clock-track i{background:#d9c79d;box-shadow:none}
+[data-ui] .clock-pill[data-pressure="low"] .clock-track i{background:#e7ae55}
+[data-ui] .clock-pill[data-pressure="critical"] .clock-track i{background:#fb8387}
