@@ -16,7 +16,7 @@ function createScene(w,h,level,phase,first=false){
  function frame(){clock+=1000/60;const call=raf;assert(call);call(clock);assert.equal(errors.length,0,errors.join(';'))}
  frame();
  if(first){elements.challenge.on('click');assert.equal(elements.challenge['aria-pressed'],'true');elements.challenge.on('click');assert.equal(elements.challenge['aria-pressed'],'false')}
- if(first){elements.help.on('click');assert.equal(elements.overlay.dataset.type,'how');elements.primary.on('click');frame();assert(elements.overlay.hidden)}
+ if(first){elements.help.on('click');assert.equal(elements.overlay.dataset.type,'how');assert.match(elements.primary.textContent,/BACK/);elements.primary.on('click');assert.equal(elements.overlay.dataset.type,'menu');elements.help.on('click');clicks.keydown({key:'Escape',code:'Escape',repeat:false,preventDefault(){}});assert.equal(elements.overlay.dataset.type,'menu');assert.equal(storage.get('timebreak-seen'),'0');elements.primary.on('click');assert.equal(elements.overlay.dataset.type,'how');assert.match(elements.primary.textContent,/BEGIN STAGE/);elements.primary.on('click');frame();assert(elements.overlay.hidden)}
  else{const select=elements.stageSelect.children;assert(select.length>=4&&select.length<=8);select.find(b=>Number(b.dataset.level)===level).on('click');frame();assert(elements.overlay.hidden)}
  const key=(k,code)=>clicks.keydown({key:k,code,repeat:false,preventDefault(){}});
  if(phase){key('q','KeyQ');frame();}
