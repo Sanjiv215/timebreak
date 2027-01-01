@@ -44,3 +44,11 @@ body[data-ui]{background-image:repeating-linear-gradient(90deg,transparent 0,tra
 [data-ui] .foot,[data-ui=heist] footer{color:#c5bca8;font-family:ui-monospace,monospace}
 @media(max-width:650px){[data-ui] .shell{gap:7px}[data-ui] .mast,[data-ui=heist] header{padding:7px 8px}[data-ui] .brand,[data-ui=heist] header h1{font-size:13px}[data-ui] .mission,[data-ui] .brand small,[data-ui=heist] header small{font-size:8px}[data-ui] .mark{width:18px;height:18px}[data-ui] .overlay{justify-items:center;padding:11px}[data-ui] .card{padding:15px 17px;border-left-width:4px;box-shadow:4px 4px 0 #d2b87975}[data-ui] .card:before{font-size:8px;padding-bottom:6px;margin-bottom:7px}[data-ui] .card p{font-size:11px}[data-ui] .card h1,[data-ui] .card h2{margin:7px 0 9px}[data-ui] .pill,[data-ui] .stat{border-top-width:2px}[data-ui] .pill small,[data-ui] .stat span{letter-spacing:.02em}[data-ui] .hint{font-size:10px}[data-ui] .frame,[data-ui] .board{box-shadow:3px 3px 0 #090c0a77}}
 @media(max-height:520px) and (orientation:landscape){[data-ui] .shell{gap:4px}[data-ui] .mast,[data-ui=heist] header{padding:4px 8px}[data-ui] .overlay{padding:9px}[data-ui] .card{padding:10px 16px}[data-ui] .card:before{font-size:8px;padding-bottom:5px;margin-bottom:5px}[data-ui] .card p{font-size:10px;line-height:1.45;margin-bottom:8px}}
+/* Keep the actual play field inside embedded phone viewports after adding the
+   dossier header. The flexible middle row absorbs the fixed header/footer. */
+@media(max-width:650px) and (orientation:portrait){
+ [data-ui=campaign] .shell{height:calc(100svh - 14px);grid-template-rows:auto minmax(0,1fr) auto}
+}
+@media(max-height:520px) and (orientation:landscape){
+ [data-ui=campaign] .shell{height:calc(100svh - 6px);grid-template-rows:auto minmax(0,1fr) auto}
+}
