@@ -53,6 +53,16 @@ function createScene(w,h,level,phase,first=false){
  assert.equal(elements.returnMenu.hidden,false);const priorUnlock=storage.get('timebreak-unlocked');
  elements.returnMenu.on('click');assert.equal(elements.overlay.dataset.type,'menu');assert.equal(elements.returnMenu.hidden,true);assert.equal(storage.get('timebreak-unlocked'),priorUnlock);
  elements.stageSelect.children.find(b=>Number(b.dataset.level)===level).on('click');frame();assert(elements.overlay.hidden);assert.equal(elements.relics.textContent,'0/'+ctx.TimebreakWorld.make(level,451).anchors.length);
+ if(first){
+  // A second tab advances the saved campaign while this tab is already in a Stage 1 run.
+  storage.set('timebreak-unlocked','9');
+  const originalStep=ctx.TimebreakCore.step;
+  ctx.TimebreakCore.step=(s,dt,input)=>{const g=s.world.gate;s.x=g[0];s.y=g[1]+.28;s.z=g[2];s.vx=s.vy=s.vz=0;s.anchorMask=(1<<s.world.anchors.length)-1;s.anchors=s.world.anchors.length;return originalStep(s,dt,input);};
+  frame();if(elements.overlay.dataset.type!=='won')frame();
+  assert.equal(elements.overlay.dataset.type,'won');assert.equal(storage.get('timebreak-unlocked'),'9','older stage completion must not erase newer saved unlocks');
+  ctx.TimebreakCore.step=originalStep;elements.returnMenu.on('click');assert.equal(elements.overlay.dataset.type,'menu');
+  assert(elements.stageSelect.children.some(b=>b.dataset.level==='9'&&!b.disabled),'stage selector should expose the latest saved progress');
+ }
  console.log('PASS UI and captured geometry:',level+1,phase?'ECHO':'ORIGIN',w+'x'+h,'static tris',world.staticGeo.length/39,'dynamic tris',actual.renderArgs.dynamic.length/39);
  return actual;
 }
