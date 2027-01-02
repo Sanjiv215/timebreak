@@ -22,3 +22,9 @@ for(let index=0;index<3;index++){
  for(const g of s.layout.gates){assert(q.some(([x,z])=>Math.hypot(x/2-g.x,z/2-g.z)<.7),`${s.layout.name} gate unreachable`);}
  console.log(`Reachability: ${s.layout.name}: ${seen.size} states, 4 cores and 2 gates reachable.`);
 }
+
+// Last carried core can be confiscated after an earlier bank. Return to the lit gate rather than forcing a timeout.
+{const s=G.create();s.collected=new Set([0,1,2,3]);s.carry=[3];s.started=true;s.secured=410;s.banked=410;s.legs=2;s.hazard={type:'hunter',phase:0,x:s.x,z:s.z,age:.94,warn:.95,active:.45,hit:false};G.step(s,.02);assert.equal(s.hits,1);assert.equal(s.carry.length,0);assert.equal(s.mode,'run');assert.equal(s.secured,410);walk(s,-1,0,1.14);walk(s,0,-1,.68);assert.equal(s.mode,'won');assert.equal(s.banked,410);assert.equal(s.secured,410);assert.match(s.report,/Confiscated cargo lost/);}
+// An ordinary empty-cargo visit with cores still uncollected is not an extraction.
+{const s=G.create();s.secured=s.banked=100;s.collected=new Set([0]);const gate=G.activeGate(s);s.x=gate.x;s.z=gate.z;G.step(s,.02);assert.equal(s.mode,'run');assert.equal(s.banked,100);}
+console.log('PASS final-cargo confiscation permits secured-score extraction without awarding lost cargo.');
